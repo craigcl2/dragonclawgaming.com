@@ -54,10 +54,11 @@ npm run dev
 
 Open <http://localhost:8787>. Locally, nothing is emailed: each message is saved as an `.eml` file under `.wrangler/tmp/email/`, and the server log prints its path. The local server reads `CONTACT_TO` from `.dev.vars` (not committed; any address works).
 
-To publish a change:
+To publish a change, commit it and push to `main`. GitHub Actions (`.github/workflows/deploy.yml`) runs `wrangler deploy`, and the site updates about a minute later. Each run is listed on the repository's **Actions** tab, where **Run workflow** also redeploys by hand. `npm run deploy` still works from this folder if you need it.
 
-```powershell
-npm run deploy
-```
+The workflow signs in to Cloudflare with two repository secrets (Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_ACCOUNT_ID`: the account ID, from `npx wrangler whoami`.
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token made from the **Edit Cloudflare Workers** template, limited to your account and the dragonclawgaming.com zone.
 
 To see the Worker's logs, including failed sends, open Workers & Pages → dragonclawgaming → Logs in the dashboard.
