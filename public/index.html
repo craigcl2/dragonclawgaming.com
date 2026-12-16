@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon Claw Gaming – Pokémon cards bought and sold</title>
+<meta name="description" content="Dragon Claw Gaming buys and sells Pokémon cards: singles as a TCGplayer reseller, in person at card shows, and free tools to price your cards.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Dragon Claw Gaming">
+<meta property="og:description" content="Pokémon cards bought and sold, plus free tools to price your cards.">
+<meta property="og:url" content="https://dragonclawgaming.com/">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1c2330; --muted: #5d6779; --line: #e3e6eb;
+    --accent: #2f6fed; --accent-2: #12a07a; --warn-bg: #fff4d6; --warn-text: #6b4e00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11151c; --card: #1a202a; --text: #e7ebf2; --muted: #9aa5b8; --line: #2a3240;
+            --accent: #6b9bff; --accent-2: #3cc9a0; --warn-bg: #3a3012; --warn-text: #f2d98a; }
+    .button:not(.plain) { color: #0b1530; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  header img { width: 48px; height: 48px; flex: none; }
+  h1 { margin: 0; font-size: 1.8rem; }
+  .lede { color: var(--muted); margin: 6px 0 24px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+  .card p { margin: 0 0 10px; }
+  .card ul { margin: 0 0 12px; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+  .wide { margin-bottom: 16px; }
+  a { color: var(--accent); }
+  .button { display: inline-block; background: var(--accent); color: #fff; border-radius: 8px; padding: 9px 18px;
+            font: inherit; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; }
+  .button:hover { filter: brightness(1.08); }
+  .button.plain { background: none; color: var(--accent); border: 1px solid var(--line); }
+  .button:disabled { opacity: .6; cursor: default; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 99px; vertical-align: middle;
+         font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+  .tag.live { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); }
+  .tag.soon { background: var(--warn-bg); color: var(--warn-text); }
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .tool { border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .tool h3 { margin: 0 0 6px; font-size: 1rem; }
+  .tool p { margin: 0 0 10px; }
+  form label { display: block; margin-top: 12px; font-weight: 600; font-size: .95rem; }
+  form .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+  input[type=text], input[type=email], textarea { width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit;
+         color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  textarea { min-height: 140px; resize: vertical; }
+  form .button { margin-top: 14px; }
+  #status { margin-top: 10px; }
+  #status.error { color: #c0352b; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  footer { margin-top: 28px; color: var(--muted); font-size: .8rem; }
+  footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="favicon.svg" alt="">
+    <h1>Dragon Claw Gaming</h1>
+  </header>
+  <p class="lede">We buy and sell Pokémon cards: singles, sealed product and whole collections.
+    Find us on TCGplayer or in person, and use our free tools to see what your cards are worth.</p>
+
+  <div class="grid">
+    <section class="card" id="shop">
+      <h2>Buy from us</h2>
+      <p>We sell Pokémon singles as a <a href="https://www.tcgplayer.com/" rel="noopener">TCGplayer</a> reseller,
+        with tracked shipping and TCGplayer's buyer protection.</p>
+      <p class="muted">Looking for a specific card? <a href="#contact">Ask us</a>; it may not be listed yet.</p>
+    </section>
+
+    <section class="card" id="in-person">
+      <h2>Meet us in person</h2>
+      <p>You'll find us at card shows and local events, buying, selling and trading.</p>
+      <p class="muted">Want to know where we'll be next, or meet up to look at a collection?
+        <a href="#contact">Get in touch</a>.</p>
+    </section>
+
+    <section class="card" id="sell">
+      <h2>Sell us your cards</h2>
+      <p>We buy single cards, binders and whole collections.</p>
+      <ul>
+        <li>See what your cards are worth first with <a href="https://tcgappraiser.com">TCG Appraiser</a>.</li>
+        <li>Send us a message with a list or description, and roughly how many cards.</li>
+        <li>We'll reply with an offer, or set a time to look in person.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card wide" id="tools">
+    <h2>Free tools</h2>
+    <div class="tools">
+      <div class="tool">
+        <h3>TCG Appraiser <span class="tag live">LIVE</span></h3>
+        <p>Ask about Pokémon cards in plain English, look up current TCGplayer prices,
+          or upload a checklist and see what your whole collection is worth.</p>
+        <a class="button plain" href="https://tcgappraiser.com">Open TCG Appraiser</a>
+      </div>
+      <div class="tool">
+        <h3>Card Lot Appraiser <span class="tag soon">COMING SOON</span></h3>
+        <p>Price a whole lot of cards at once, for buying or selling bulk.</p>
+        <span class="muted">Arriving in the next few weeks.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card wide" id="contact">
+    <h2>Contact</h2>
+    <p>Questions, a card you're hunting for, or a collection to sell: send us a message and we'll get back to you.</p>
+    <form id="form" novalidate>
+      <div class="row">
+        <div><label for="name">Your name</label>
+          <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required></div>
+        <div><label for="email">Your email</label>
+          <input type="email" id="email" name="email" maxlength="200" autocomplete="email" required></div>
+      </div>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" maxlength="4000" required></textarea>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="button" type="submit" id="send">Send message</button>
+      <div id="status" role="status"></div>
+    </form>
+  </section>
+
+  <footer>
+    <p>© <span id="year">2026</span> Dragon Claw Gaming.</p>
+    <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc.
+      Dragon Claw Gaming is an independent seller and is not affiliated with or endorsed by them or by TCGplayer.</p>
+  </footer>
+</main>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+const opened = Date.now();
+const form = document.getElementById("form");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const send = document.getElementById("send"), status = document.getElementById("status");
+  const show = (text, error) => { status.textContent = text; status.className = error ? "error" : ""; };
+  const name = form.name.value.trim(), email = form.email.value.trim(), message = form.message.value.trim();
+  if (!name || !message) return show("Please add your name and a message.", true);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show("Please check your email address.", true);
+  send.disabled = true; show("Sending…");
+  try {
+    const r = await fetch("/api/contact", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name, email, message, website: form.website.value, elapsed: Date.now() - opened})});
+    if (r.ok) { form.reset(); show("Thank you, your message was sent."); send.disabled = false; return; }
+    let text = "Something went wrong. Please try again later.";
+    try { const d = await r.json(); if (typeof d.error === "string") text = d.error; } catch (_) {}
+    show(text, true);
+  } catch (_) {
+    show("Couldn't reach the site. Please try again.", true);
+  }
+  send.disabled = false;
+});
+</script>
+</body>
+</html>

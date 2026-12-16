@@ -1,0 +1,20 @@
+{
+  // The site in public/ plus a small Worker (src/worker.js) for the contact form.
+  "name": "dragonclawgaming",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [
+    { "pattern": "dragonclawgaming.com", "custom_domain": true },
+    { "pattern": "www.dragonclawgaming.com", "custom_domain": true }
+  ],
+  // Sends contact-form messages through Email Routing. The recipient is the CONTACT_TO secret.
+  "send_email": [{ "name": "MAILER" }],
+  "vars": { "CONTACT_FROM": "website@dragonclawgaming.com" },
+  "observability": { "enabled": true }
+}
